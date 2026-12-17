@@ -1,0 +1,32 @@
+{
+  "_uitleg": {
+    "eenheden": "Alle afstanden zijn in centimeters (100 = 1 meter), alle tijden in milliseconden.",
+    "ranges": "Hoe dichtbij een speler moet zijn om iets te krijgen. Voor object, door en particle is dit het streamRange van ArcaneMP; voor puzzle het gebied waarin spelers meldingen krijgen; voor state en 'client' het gebied waarin clients de status krijgen. Per registratie aan te passen.",
+    "proximity": "scanMs: meetsnelheid als deze ArcaneMP-versie geen Zone heeft. leaveGraceMs: zo lang blijft iemand die net wegliep nog bijgewerkt, zodat heen en weer lopen op de grens niets kost. groupRange: wie zo dicht bij elkaar is, hoort bij dezelfde groep.",
+    "network": "batchMs: wijzigingen voor clients worden zo lang verzameld en in een bericht verstuurd. moveTickMs: hoe vaak een bewegend object een nieuwe plek krijgt.",
+    "storage": "mode: auto (MySQL als de database van tuv-framework is ingesteld, anders het bestand), mysql, file of none. saveDelayMs: wijzigingen worden zo lang verzameld.",
+    "limits": "entries: hoogste aantal registraties. oneShotParticles: hoogste aantal losse effecten tegelijk (PlayParticle). cooldownMs: hoe snel een speler achter elkaar iets mag gebruiken.",
+    "weather": "Eén weer voor iedereen. Wisselt elke minMinutes tot maxMinutes (echte minuten); de getallen per seizoen zijn gewichten. Zet staf het weer zelf, dan wacht de automaat staffPauseMinutes. followSeason: het seizoen volgt de schooldatum.",
+    "crowd": "Wandelaars die iedereen op dezelfde plek ziet. Routes zet je in het spel (F7 > Plekken). hours: van welk tot welk uur ze buiten zijn. thinGameCrowd: de eigen menigte van het spel, die bij elke speler anders loopt, wordt dunner naarmate er meer wandelaars zijn; bij fullCrowd wandelaars is hij weg.",
+    "world": "Dingen zonder code: zet hier deuren, effecten, objecten en puzzels neer. Zie voorbeelden/vier-schakelaars.json en de README."
+  },
+  "debug": false,
+  "command": "worldsync",
+  "staff": { "group": "admin", "minimumGrade": 1 },
+  "ranges": { "door": 10000, "particle": 8000, "object": 10000, "puzzle": 3000, "state": 5000 },
+  "proximity": { "scanMs": 500, "leaveGraceMs": 2000, "groupRange": 1500 },
+  "network": { "batchMs": 100, "moveTickMs": 100 },
+  "storage": { "mode": "auto", "file": "data/tu-worldsync.json", "saveDelayMs": 2000, "retryMs": 30000 },
+  "limits": { "entries": 2000, "oneShotParticles": 128, "cooldownMs": 300 },
+  "weather": {
+    "enabled": true, "minMinutes": 20, "maxMinutes": 45, "staffPauseMinutes": 60, "followSeason": true,
+    "seasons": {
+      "lente": { "Clear": 30, "LightClouds_01": 30, "Overcast_01": 15, "LightRain_01": 15, "Misty_01": 6, "Rainy": 4 },
+      "zomer": { "Clear": 50, "LightClouds_01": 30, "Overcast_01": 10, "LightRain_01": 5, "Stormy_01": 5 },
+      "herfst": { "LightClouds_01": 22, "Overcast_01": 20, "Overcast_Windy_01": 14, "LightRain_01": 14, "Misty_01": 12, "Clear": 10, "Rainy": 6, "Stormy_01": 2 },
+      "winter": { "SnowLight_01": 28, "Winter_Overcast_01": 24, "Snow_01": 16, "Clear": 16, "Winter_Misty_01": 16 }
+    }
+  },
+  "crowd": { "enabled": true, "maxRoutes": 40, "maxPerRoute": 4, "maxTotal": 80, "pauseChance": 0.25, "thinGameCrowd": true, "fullCrowd": 40, "hours": { "leerling": [7, 22], "dorpeling": [7, 21] } },
+  "world": { "doors": [], "particles": [], "objects": [], "puzzles": [] }
+}

@@ -1,0 +1,25 @@
+{
+  "_uitleg": "Vier schakelaars die in de juiste volgorde (3, 1, 4, 2) een geheime deur openen. Neem de inhoud van 'world' over in config.json en pas de plekken aan (/worldsync positie geeft je plek). De effecten zijn weg te laten.",
+  "world": {
+    "objects": [
+      { "id": "kelder-1", "model": "/Game/Environment/BanditCamps/Interactables/SM_Int_BCProps_Barrel_001_W.SM_Int_BCProps_Barrel_001_W", "position": { "x": 0, "y": 0, "z": 0 }, "activeOffset": { "z": 40 } },
+      { "id": "kelder-2", "model": "/Game/Environment/BanditCamps/Interactables/SM_Int_BCProps_Barrel_001_W.SM_Int_BCProps_Barrel_001_W", "position": { "x": 150, "y": 0, "z": 0 }, "activeOffset": { "z": 40 } },
+      { "id": "kelder-3", "model": "/Game/Environment/BanditCamps/Interactables/SM_Int_BCProps_Barrel_001_W.SM_Int_BCProps_Barrel_001_W", "position": { "x": 300, "y": 0, "z": 0 }, "activeOffset": { "z": 40 } },
+      { "id": "kelder-4", "model": "/Game/Environment/BanditCamps/Interactables/SM_Int_BCProps_Barrel_001_W.SM_Int_BCProps_Barrel_001_W", "position": { "x": 450, "y": 0, "z": 0 }, "activeOffset": { "z": 40 } }
+    ],
+    "doors": [
+      { "id": "kelder-geheim", "model": "/Game/Gameplay/Stations/Interaction/MailInteraction/Props/SM_HGW_BulletinBrd.SM_HGW_BulletinBrd", "position": { "x": 225, "y": 500, "z": 0 }, "openTo": { "offset": { "z": -300 } }, "moveMs": 3000, "locked": true, "interact": false }
+    ],
+    "particles": [],
+    "puzzles": [
+      {
+        "id": "kelder", "type": "sequence", "solution": ["drie", "een", "vier", "twee"], "announce": true,
+        "elements": [
+          { "id": "een", "object": "kelder-1" }, { "id": "twee", "object": "kelder-2" },
+          { "id": "drie", "object": "kelder-3" }, { "id": "vier", "object": "kelder-4" }
+        ],
+        "links": { "doors": ["kelder-geheim"] }
+      }
+    ]
+  }
+}

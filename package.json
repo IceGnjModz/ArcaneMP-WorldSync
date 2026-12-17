@@ -1,0 +1,82 @@
+{
+  "name": "tu-worldsync",
+  "version": "1.1.0",
+  "description": "ToverUniversiteit: centrale synchronisatie van deuren, effecten, puzzels, objecten, het weer en wandelaars. Server-side status bovenop de replicatie van ArcaneMP, met een API voor andere resources.",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "mafiahub": {
+    "exports": [
+      "RegisterDoor",
+      "SetDoorState",
+      "UseDoor",
+      "RegisterParticle",
+      "StartParticle",
+      "StopParticle",
+      "PlayParticle",
+      "RegisterPuzzle",
+      "UsePuzzle",
+      "UpdatePuzzle",
+      "CompletePuzzle",
+      "ResetPuzzle",
+      "RegisterObject",
+      "SetObjectState",
+      "UseObject",
+      "PickupObject",
+      "DropObject",
+      "RegisterState",
+      "SetState",
+      "GetState",
+      "Get",
+      "List",
+      "Unregister",
+      "OnChange",
+      "GetNearbyPlayers",
+      "GetProximityGroups",
+      "WatchProximityGroups",
+      "WatchArea",
+      "Status",
+      "plekken"
+    ],
+    "serverScripts": [
+      "server/main.js"
+    ],
+    "clientScripts": [
+      "client/main.js"
+    ],
+    "files": [
+      "client/**/*.js"
+    ],
+    "resourceDependencies": [
+      {
+        "name": "tuv-framework",
+        "optional": true
+      },
+      {
+        "name": "hmp-core",
+        "optional": true
+      },
+      {
+        "name": "hmp-inventory",
+        "optional": true
+      },
+      {
+        "name": "arcane-target",
+        "optional": true
+      },
+      {
+        "name": "hmp-world",
+        "optional": true
+      },
+      {
+        "name": "tu-locaties",
+        "optional": true
+      },
+      {
+        "name": "tuv-school",
+        "optional": true
+      }
+    ],
+    "errorBehavior": "continue"
+  }
+}
